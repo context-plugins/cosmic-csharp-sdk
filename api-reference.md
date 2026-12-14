@@ -4,11 +4,11 @@ Every operation below is shown in its throwing form. On an error status it throw
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
-> Source: [CosmicjsComClient](src/CosmicjsCom/CosmicjsComClient.cs)
+> Source: [CosmicClient](src/Cosmic/CosmicClient.cs)
 
 ## Blocks
 
-> Source: [Blocks](src/CosmicjsCom/Api/Blocks.cs)
+> Source: [Blocks](src/Cosmic/Api/Blocks.cs)
 
 <details>
 <summary><code>Task&lt;BlocksResponse&gt; ListBlocks(ListBlocksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
@@ -39,9 +39,9 @@ try
 }
 catch (ApiException<ListBlocksError> ex)
 {
-    if (ex.Error.TryGetBucketsBlocks401ErrorListBlocks(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type BucketsBlocks401ErrorListBlocks
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -54,7 +54,7 @@ catch (ApiException<ListBlocksError> ex)
 <dl>
 <dd>
 
-<code>[ListBlocksRequest](src/CosmicjsCom/Requests/Blocks/ListBlocksRequest.cs)</code>
+<code>[ListBlocksRequest](src/Cosmic/Requests/Blocks/ListBlocksRequest.cs)</code>
 
 </dd>
 </dl>
@@ -64,9 +64,9 @@ catch (ApiException<ListBlocksError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BlocksResponse](src/CosmicjsCom/Models/BlocksResponse.cs)</code>
+**OnSuccess**: <code>[BlocksResponse](src/Cosmic/Models/BlocksResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[ListBlocksError](src/CosmicjsCom/Errors/ListBlocksError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[ListBlocksError](src/Cosmic/Errors/ListBlocksError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -78,10 +78,10 @@ catch (ApiException<ListBlocksError> ex)
 
 ## MediaApi
 
-> Source: [MediaApi](src/CosmicjsCom/Api/MediaApi.cs)
+> Source: [MediaApi](src/Cosmic/Api/MediaApi.cs)
 
 <details>
-<summary><code>Task&lt;BucketsMediaResponse&gt; DeleteMedia(DeleteMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;MessageResponse&gt; DeleteMedia(DeleteMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -109,13 +109,13 @@ try
         Slug = "my-bucket",
         MediaId = "602fd622853cca45f4c9fd96",
     });
-    // TODO: Handle 'response' of type BucketsMediaResponse
+    // TODO: Handle 'response' of type MessageResponse
 }
 catch (ApiException<DeleteMediaError> ex)
 {
-    if (ex.Error.TryGetBucketsMedia401ErrorModel(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type BucketsMedia401ErrorModel
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -128,7 +128,7 @@ catch (ApiException<DeleteMediaError> ex)
 <dl>
 <dd>
 
-<code>[DeleteMediaRequest](src/CosmicjsCom/Requests/MediaApi/DeleteMediaRequest.cs)</code>
+<code>[DeleteMediaRequest](src/Cosmic/Requests/MediaApi/DeleteMediaRequest.cs)</code>
 
 </dd>
 </dl>
@@ -138,9 +138,9 @@ catch (ApiException<DeleteMediaError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BucketsMediaResponse](src/CosmicjsCom/Models/BucketsMediaResponse.cs)</code>
+**OnSuccess**: <code>[MessageResponse](src/Cosmic/Models/MessageResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[DeleteMediaError](src/CosmicjsCom/Errors/DeleteMediaError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[DeleteMediaError](src/Cosmic/Errors/DeleteMediaError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -184,9 +184,9 @@ try
 }
 catch (ApiException<GetMediaError> ex)
 {
-    if (ex.Error.TryGetBucketsMedia400ErrorModel(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type BucketsMedia400ErrorModel
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -199,7 +199,7 @@ catch (ApiException<GetMediaError> ex)
 <dl>
 <dd>
 
-<code>[GetMediaRequest](src/CosmicjsCom/Requests/MediaApi/GetMediaRequest.cs)</code>
+<code>[GetMediaRequest](src/Cosmic/Requests/MediaApi/GetMediaRequest.cs)</code>
 
 </dd>
 </dl>
@@ -209,9 +209,9 @@ catch (ApiException<GetMediaError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MediaResponse](src/CosmicjsCom/Models/MediaResponse.cs)</code>
+**OnSuccess**: <code>[MediaResponse](src/Cosmic/Models/MediaResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[GetMediaError](src/CosmicjsCom/Errors/GetMediaError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[GetMediaError](src/Cosmic/Errors/GetMediaError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -257,9 +257,9 @@ try
 }
 catch (ApiException<ListMediaError> ex)
 {
-    if (ex.Error.TryGetBucketsMedia400ErrorModel(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type BucketsMedia400ErrorModel
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -272,7 +272,7 @@ catch (ApiException<ListMediaError> ex)
 <dl>
 <dd>
 
-<code>[ListMediaRequest](src/CosmicjsCom/Requests/MediaApi/ListMediaRequest.cs)</code>
+<code>[ListMediaRequest](src/Cosmic/Requests/MediaApi/ListMediaRequest.cs)</code>
 
 </dd>
 </dl>
@@ -282,9 +282,9 @@ catch (ApiException<ListMediaError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MediaListResponse](src/CosmicjsCom/Models/MediaListResponse.cs)</code>
+**OnSuccess**: <code>[MediaListResponse](src/Cosmic/Models/MediaListResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[ListMediaError](src/CosmicjsCom/Errors/ListMediaError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[ListMediaError](src/Cosmic/Errors/ListMediaError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -322,15 +322,15 @@ try
     {
         Slug = "my-bucket",
         MediaId = "602fd622853cca45f4c9fd96",
-        Body = new BucketsMediaRequest { Folder = "national-parks", AltText = "Picture of Grand Teton National Park" },
+        Body = new MediaUpdate { Folder = "national-parks", AltText = "Picture of Grand Teton National Park" },
     });
     // TODO: Handle 'response' of type MediaResponse
 }
 catch (ApiException<UpdateMediaError> ex)
 {
-    if (ex.Error.TryGetBucketsMedia400ErrorModel(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type BucketsMedia400ErrorModel
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -343,7 +343,7 @@ catch (ApiException<UpdateMediaError> ex)
 <dl>
 <dd>
 
-<code>[UpdateMediaRequest](src/CosmicjsCom/Requests/MediaApi/UpdateMediaRequest.cs)</code>
+<code>[UpdateMediaRequest](src/Cosmic/Requests/MediaApi/UpdateMediaRequest.cs)</code>
 
 </dd>
 </dl>
@@ -353,9 +353,9 @@ catch (ApiException<UpdateMediaError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MediaResponse](src/CosmicjsCom/Models/MediaResponse.cs)</code>
+**OnSuccess**: <code>[MediaResponse](src/Cosmic/Models/MediaResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[UpdateMediaError](src/CosmicjsCom/Errors/UpdateMediaError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[UpdateMediaError](src/Cosmic/Errors/UpdateMediaError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -367,7 +367,7 @@ catch (ApiException<UpdateMediaError> ex)
 
 ## ObjectRevisions
 
-> Source: [ObjectRevisions](src/CosmicjsCom/Api/ObjectRevisions.cs)
+> Source: [ObjectRevisions](src/Cosmic/Api/ObjectRevisions.cs)
 
 <details>
 <summary><code>Task&lt;RevisionResponse&gt; CreateObjectRevision(CreateObjectRevisionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
@@ -397,7 +397,7 @@ try
     {
         Slug = "my-bucket",
         ObjectId = "5ff75368c2dfa81a91695cec",
-        Body = new BucketsObjectsRevisionsRequest
+        Body = new RevisionCreate
         {
             Title = "Updated Blog Post Title",
             Status = Status.Draft,
@@ -408,9 +408,9 @@ try
 }
 catch (ApiException<CreateObjectRevisionError> ex)
 {
-    if (ex.Error.TryGetBucketsObjectsRevisions400ErrorModel(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type BucketsObjectsRevisions400ErrorModel
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -423,7 +423,7 @@ catch (ApiException<CreateObjectRevisionError> ex)
 <dl>
 <dd>
 
-<code>[CreateObjectRevisionRequest](src/CosmicjsCom/Requests/ObjectRevisions/CreateObjectRevisionRequest.cs)</code>
+<code>[CreateObjectRevisionRequest](src/Cosmic/Requests/ObjectRevisions/CreateObjectRevisionRequest.cs)</code>
 
 </dd>
 </dl>
@@ -433,9 +433,9 @@ catch (ApiException<CreateObjectRevisionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[RevisionResponse](src/CosmicjsCom/Models/RevisionResponse.cs)</code>
+**OnSuccess**: <code>[RevisionResponse](src/Cosmic/Models/RevisionResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[CreateObjectRevisionError](src/CosmicjsCom/Errors/CreateObjectRevisionError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[CreateObjectRevisionError](src/Cosmic/Errors/CreateObjectRevisionError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -480,9 +480,9 @@ try
 }
 catch (ApiException<GetObjectRevisionError> ex)
 {
-    if (ex.Error.TryGetBucketsObjectsRevisionsRevisionId400ErrorGetObjectRevision(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type BucketsObjectsRevisionsRevisionId400ErrorGetObjectRevision
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -495,7 +495,7 @@ catch (ApiException<GetObjectRevisionError> ex)
 <dl>
 <dd>
 
-<code>[GetObjectRevisionRequest](src/CosmicjsCom/Requests/ObjectRevisions/GetObjectRevisionRequest.cs)</code>
+<code>[GetObjectRevisionRequest](src/Cosmic/Requests/ObjectRevisions/GetObjectRevisionRequest.cs)</code>
 
 </dd>
 </dl>
@@ -505,9 +505,9 @@ catch (ApiException<GetObjectRevisionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[RevisionResponse](src/CosmicjsCom/Models/RevisionResponse.cs)</code>
+**OnSuccess**: <code>[RevisionResponse](src/Cosmic/Models/RevisionResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[GetObjectRevisionError](src/CosmicjsCom/Errors/GetObjectRevisionError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[GetObjectRevisionError](src/Cosmic/Errors/GetObjectRevisionError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -551,9 +551,9 @@ try
 }
 catch (ApiException<ListObjectRevisionsError> ex)
 {
-    if (ex.Error.TryGetBucketsObjectsRevisions400ErrorModel(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type BucketsObjectsRevisions400ErrorModel
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -566,7 +566,7 @@ catch (ApiException<ListObjectRevisionsError> ex)
 <dl>
 <dd>
 
-<code>[ListObjectRevisionsRequest](src/CosmicjsCom/Requests/ObjectRevisions/ListObjectRevisionsRequest.cs)</code>
+<code>[ListObjectRevisionsRequest](src/Cosmic/Requests/ObjectRevisions/ListObjectRevisionsRequest.cs)</code>
 
 </dd>
 </dl>
@@ -576,9 +576,9 @@ catch (ApiException<ListObjectRevisionsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[RevisionListResponse](src/CosmicjsCom/Models/RevisionListResponse.cs)</code>
+**OnSuccess**: <code>[RevisionListResponse](src/Cosmic/Models/RevisionListResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[ListObjectRevisionsError](src/CosmicjsCom/Errors/ListObjectRevisionsError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[ListObjectRevisionsError](src/Cosmic/Errors/ListObjectRevisionsError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -590,7 +590,7 @@ catch (ApiException<ListObjectRevisionsError> ex)
 
 ## ObjectTypes
 
-> Source: [ObjectTypes](src/CosmicjsCom/Api/ObjectTypes.cs)
+> Source: [ObjectTypes](src/Cosmic/Api/ObjectTypes.cs)
 
 <details>
 <summary><code>Task&lt;ObjectTypeResponse&gt; CreateObjectType(CreateObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
@@ -625,9 +625,9 @@ try
 }
 catch (ApiException<CreateObjectTypeError> ex)
 {
-    if (ex.Error.TryGetBucketsObjectTypes400ErrorModel(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type BucketsObjectTypes400ErrorModel
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -640,7 +640,7 @@ catch (ApiException<CreateObjectTypeError> ex)
 <dl>
 <dd>
 
-<code>[CreateObjectTypeRequest](src/CosmicjsCom/Requests/ObjectTypes/CreateObjectTypeRequest.cs)</code>
+<code>[CreateObjectTypeRequest](src/Cosmic/Requests/ObjectTypes/CreateObjectTypeRequest.cs)</code>
 
 </dd>
 </dl>
@@ -650,9 +650,9 @@ catch (ApiException<CreateObjectTypeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ObjectTypeResponse](src/CosmicjsCom/Models/ObjectTypeResponse.cs)</code>
+**OnSuccess**: <code>[ObjectTypeResponse](src/Cosmic/Models/ObjectTypeResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[CreateObjectTypeError](src/CosmicjsCom/Errors/CreateObjectTypeError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[CreateObjectTypeError](src/Cosmic/Errors/CreateObjectTypeError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -663,7 +663,7 @@ catch (ApiException<CreateObjectTypeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BucketsObjectTypesResponse&gt; DeleteObjectType(DeleteObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;MessageResponse&gt; DeleteObjectType(DeleteObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -691,13 +691,13 @@ try
         Slug = "my-bucket",
         TypeSlug = "blog-posts",
     });
-    // TODO: Handle 'response' of type BucketsObjectTypesResponse
+    // TODO: Handle 'response' of type MessageResponse
 }
 catch (ApiException<DeleteObjectTypeError> ex)
 {
-    if (ex.Error.TryGetBucketsObjectTypes401ErrorModel(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type BucketsObjectTypes401ErrorModel
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -710,7 +710,7 @@ catch (ApiException<DeleteObjectTypeError> ex)
 <dl>
 <dd>
 
-<code>[DeleteObjectTypeRequest](src/CosmicjsCom/Requests/ObjectTypes/DeleteObjectTypeRequest.cs)</code>
+<code>[DeleteObjectTypeRequest](src/Cosmic/Requests/ObjectTypes/DeleteObjectTypeRequest.cs)</code>
 
 </dd>
 </dl>
@@ -720,9 +720,9 @@ catch (ApiException<DeleteObjectTypeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BucketsObjectTypesResponse](src/CosmicjsCom/Models/BucketsObjectTypesResponse.cs)</code>
+**OnSuccess**: <code>[MessageResponse](src/Cosmic/Models/MessageResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[DeleteObjectTypeError](src/CosmicjsCom/Errors/DeleteObjectTypeError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[DeleteObjectTypeError](src/Cosmic/Errors/DeleteObjectTypeError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -765,9 +765,9 @@ try
 }
 catch (ApiException<GetObjectTypeError> ex)
 {
-    if (ex.Error.TryGetBucketsObjectTypes401ErrorModel(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type BucketsObjectTypes401ErrorModel
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -780,7 +780,7 @@ catch (ApiException<GetObjectTypeError> ex)
 <dl>
 <dd>
 
-<code>[GetObjectTypeRequest](src/CosmicjsCom/Requests/ObjectTypes/GetObjectTypeRequest.cs)</code>
+<code>[GetObjectTypeRequest](src/Cosmic/Requests/ObjectTypes/GetObjectTypeRequest.cs)</code>
 
 </dd>
 </dl>
@@ -790,9 +790,9 @@ catch (ApiException<GetObjectTypeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ObjectTypeResponse](src/CosmicjsCom/Models/ObjectTypeResponse.cs)</code>
+**OnSuccess**: <code>[ObjectTypeResponse](src/Cosmic/Models/ObjectTypeResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[GetObjectTypeError](src/CosmicjsCom/Errors/GetObjectTypeError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[GetObjectTypeError](src/Cosmic/Errors/GetObjectTypeError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -831,9 +831,9 @@ try
 }
 catch (ApiException<ListObjectTypesError> ex)
 {
-    if (ex.Error.TryGetBucketsObjectTypes401ErrorModel(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type BucketsObjectTypes401ErrorModel
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -846,7 +846,7 @@ catch (ApiException<ListObjectTypesError> ex)
 <dl>
 <dd>
 
-<code>[ListObjectTypesRequest](src/CosmicjsCom/Requests/ObjectTypes/ListObjectTypesRequest.cs)</code>
+<code>[ListObjectTypesRequest](src/Cosmic/Requests/ObjectTypes/ListObjectTypesRequest.cs)</code>
 
 </dd>
 </dl>
@@ -856,9 +856,9 @@ catch (ApiException<ListObjectTypesError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ObjectTypeListResponse](src/CosmicjsCom/Models/ObjectTypeListResponse.cs)</code>
+**OnSuccess**: <code>[ObjectTypeListResponse](src/Cosmic/Models/ObjectTypeListResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[ListObjectTypesError](src/CosmicjsCom/Errors/ListObjectTypesError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[ListObjectTypesError](src/Cosmic/Errors/ListObjectTypesError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -896,20 +896,15 @@ try
     {
         Slug = "my-bucket",
         TypeSlug = "blog-posts",
-        Body = new BucketsObjectTypesRequestUpdateObjectType
-        {
-            Title = "Motorcycles",
-            Singular = "Motorcycle",
-            Slug = "motorcycles",
-        },
+        Body = new ObjectTypeUpdate { Title = "Motorcycles", Singular = "Motorcycle", Slug = "motorcycles" },
     });
     // TODO: Handle 'response' of type ObjectTypeResponse
 }
 catch (ApiException<UpdateObjectTypeError> ex)
 {
-    if (ex.Error.TryGetBucketsObjectTypes400ErrorModel(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type BucketsObjectTypes400ErrorModel
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -922,7 +917,7 @@ catch (ApiException<UpdateObjectTypeError> ex)
 <dl>
 <dd>
 
-<code>[UpdateObjectTypeRequest](src/CosmicjsCom/Requests/ObjectTypes/UpdateObjectTypeRequest.cs)</code>
+<code>[UpdateObjectTypeRequest](src/Cosmic/Requests/ObjectTypes/UpdateObjectTypeRequest.cs)</code>
 
 </dd>
 </dl>
@@ -932,9 +927,9 @@ catch (ApiException<UpdateObjectTypeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ObjectTypeResponse](src/CosmicjsCom/Models/ObjectTypeResponse.cs)</code>
+**OnSuccess**: <code>[ObjectTypeResponse](src/Cosmic/Models/ObjectTypeResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[UpdateObjectTypeError](src/CosmicjsCom/Errors/UpdateObjectTypeError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[UpdateObjectTypeError](src/Cosmic/Errors/UpdateObjectTypeError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -946,10 +941,10 @@ catch (ApiException<UpdateObjectTypeError> ex)
 
 ## Objects
 
-> Source: [Objects](src/CosmicjsCom/Api/Objects.cs)
+> Source: [Objects](src/Cosmic/Api/Objects.cs)
 
 <details>
-<summary><code>Task&lt;BucketsObjectsBatchResponse&gt; BatchObjects(BatchObjectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;BatchResponse&gt; BatchObjects(BatchObjectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -989,13 +984,13 @@ try
             ],
         },
     });
-    // TODO: Handle 'response' of type BucketsObjectsBatchResponse
+    // TODO: Handle 'response' of type BatchResponse
 }
 catch (ApiException<BatchObjectsError> ex)
 {
-    if (ex.Error.TryGetBucketsObjectsBatch400ErrorBatchObjects(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type BucketsObjectsBatch400ErrorBatchObjects
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -1008,7 +1003,7 @@ catch (ApiException<BatchObjectsError> ex)
 <dl>
 <dd>
 
-<code>[BatchObjectsRequest](src/CosmicjsCom/Requests/Objects/BatchObjectsRequest.cs)</code>
+<code>[BatchObjectsRequest](src/Cosmic/Requests/Objects/BatchObjectsRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1018,9 +1013,9 @@ catch (ApiException<BatchObjectsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BucketsObjectsBatchResponse](src/CosmicjsCom/Models/BucketsObjectsBatchResponse.cs)</code>
+**OnSuccess**: <code>[BatchResponse](src/Cosmic/Models/BatchResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[BatchObjectsError](src/CosmicjsCom/Errors/BatchObjectsError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[BatchObjectsError](src/Cosmic/Errors/BatchObjectsError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1068,9 +1063,9 @@ try
 }
 catch (ApiException<CreateObjectError> ex)
 {
-    if (ex.Error.TryGetBucketsObjects400ErrorModel(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type BucketsObjects400ErrorModel
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -1083,7 +1078,7 @@ catch (ApiException<CreateObjectError> ex)
 <dl>
 <dd>
 
-<code>[CreateObjectRequest](src/CosmicjsCom/Requests/Objects/CreateObjectRequest.cs)</code>
+<code>[CreateObjectRequest](src/Cosmic/Requests/Objects/CreateObjectRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1093,9 +1088,9 @@ catch (ApiException<CreateObjectError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ObjectResponse](src/CosmicjsCom/Models/ObjectResponse.cs)</code>
+**OnSuccess**: <code>[ObjectResponse](src/Cosmic/Models/ObjectResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[CreateObjectError](src/CosmicjsCom/Errors/CreateObjectError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[CreateObjectError](src/Cosmic/Errors/CreateObjectError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1106,7 +1101,7 @@ catch (ApiException<CreateObjectError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BucketsObjectsResponse&gt; DeleteObject(DeleteObjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;MessageResponse&gt; DeleteObject(DeleteObjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1134,13 +1129,13 @@ try
         Slug = "my-bucket",
         ObjectId = "5ff75368c2dfa81a91695cec",
     });
-    // TODO: Handle 'response' of type BucketsObjectsResponse
+    // TODO: Handle 'response' of type MessageResponse
 }
 catch (ApiException<DeleteObjectError> ex)
 {
-    if (ex.Error.TryGetBucketsObjects401ErrorModel(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type BucketsObjects401ErrorModel
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -1153,7 +1148,7 @@ catch (ApiException<DeleteObjectError> ex)
 <dl>
 <dd>
 
-<code>[DeleteObjectRequest](src/CosmicjsCom/Requests/Objects/DeleteObjectRequest.cs)</code>
+<code>[DeleteObjectRequest](src/Cosmic/Requests/Objects/DeleteObjectRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1163,9 +1158,9 @@ catch (ApiException<DeleteObjectError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BucketsObjectsResponse](src/CosmicjsCom/Models/BucketsObjectsResponse.cs)</code>
+**OnSuccess**: <code>[MessageResponse](src/Cosmic/Models/MessageResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[DeleteObjectError](src/CosmicjsCom/Errors/DeleteObjectError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[DeleteObjectError](src/Cosmic/Errors/DeleteObjectError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1209,9 +1204,9 @@ try
 }
 catch (ApiException<GetObjectError> ex)
 {
-    if (ex.Error.TryGetBucketsObjects400ErrorModel(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type BucketsObjects400ErrorModel
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -1224,7 +1219,7 @@ catch (ApiException<GetObjectError> ex)
 <dl>
 <dd>
 
-<code>[GetObjectRequest](src/CosmicjsCom/Requests/Objects/GetObjectRequest.cs)</code>
+<code>[GetObjectRequest](src/Cosmic/Requests/Objects/GetObjectRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1234,9 +1229,9 @@ catch (ApiException<GetObjectError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ObjectResponse](src/CosmicjsCom/Models/ObjectResponse.cs)</code>
+**OnSuccess**: <code>[ObjectResponse](src/Cosmic/Models/ObjectResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[GetObjectError](src/CosmicjsCom/Errors/GetObjectError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[GetObjectError](src/Cosmic/Errors/GetObjectError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1283,9 +1278,9 @@ try
 }
 catch (ApiException<ListObjectsError> ex)
 {
-    if (ex.Error.TryGetBucketsObjects400ErrorModel(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type BucketsObjects400ErrorModel
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -1298,7 +1293,7 @@ catch (ApiException<ListObjectsError> ex)
 <dl>
 <dd>
 
-<code>[ListObjectsRequest](src/CosmicjsCom/Requests/Objects/ListObjectsRequest.cs)</code>
+<code>[ListObjectsRequest](src/Cosmic/Requests/Objects/ListObjectsRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1308,9 +1303,9 @@ catch (ApiException<ListObjectsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ObjectListResponse](src/CosmicjsCom/Models/ObjectListResponse.cs)</code>
+**OnSuccess**: <code>[ObjectListResponse](src/Cosmic/Models/ObjectListResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[ListObjectsError](src/CosmicjsCom/Errors/ListObjectsError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[ListObjectsError](src/Cosmic/Errors/ListObjectsError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1348,15 +1343,15 @@ try
     {
         Slug = "my-bucket",
         ObjectId = "5ff75368c2dfa81a91695cec",
-        Body = new BucketsObjectsRequestUpdateObject { Title = "New Title Edit" },
+        Body = new ObjectUpdate { Title = "New Title Edit" },
     });
     // TODO: Handle 'response' of type ObjectResponse
 }
 catch (ApiException<UpdateObjectError> ex)
 {
-    if (ex.Error.TryGetBucketsObjects400ErrorModel(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type BucketsObjects400ErrorModel
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -1369,7 +1364,7 @@ catch (ApiException<UpdateObjectError> ex)
 <dl>
 <dd>
 
-<code>[UpdateObjectRequest](src/CosmicjsCom/Requests/Objects/UpdateObjectRequest.cs)</code>
+<code>[UpdateObjectRequest](src/Cosmic/Requests/Objects/UpdateObjectRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1379,9 +1374,9 @@ catch (ApiException<UpdateObjectError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ObjectResponse](src/CosmicjsCom/Models/ObjectResponse.cs)</code>
+**OnSuccess**: <code>[ObjectResponse](src/Cosmic/Models/ObjectResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[UpdateObjectError](src/CosmicjsCom/Errors/UpdateObjectError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[UpdateObjectError](src/Cosmic/Errors/UpdateObjectError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1393,10 +1388,10 @@ catch (ApiException<UpdateObjectError> ex)
 
 ## StatusApi
 
-> Source: [StatusApi](src/CosmicjsCom/Api/StatusApi.cs)
+> Source: [StatusApi](src/Cosmic/Api/StatusApi.cs)
 
 <details>
-<summary><code>Task&lt;OpenapiJsonResponseGetOpenApiSpec&gt; GetOpenApiSpec(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;OpenapiJsonResponse&gt; GetOpenApiSpec(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1420,13 +1415,13 @@ Retrieve the machine-readable description of this API. Requires no authenticatio
 try
 {
     var response = await client.StatusApi.GetOpenApiSpec();
-    // TODO: Handle 'response' of type OpenapiJsonResponseGetOpenApiSpec
+    // TODO: Handle 'response' of type OpenapiJsonResponse
 }
 catch (ApiException<GetOpenApiSpecError> ex)
 {
-    if (ex.Error.TryGetOpenapiJson500ErrorGetOpenApiSpec(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type OpenapiJson500ErrorGetOpenApiSpec
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -1439,9 +1434,9 @@ catch (ApiException<GetOpenApiSpecError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[OpenapiJsonResponseGetOpenApiSpec](src/CosmicjsCom/Models/OpenapiJsonResponseGetOpenApiSpec.cs)</code>
+**OnSuccess**: <code>[OpenapiJsonResponse](src/Cosmic/Models/OpenapiJsonResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[GetOpenApiSpecError](src/CosmicjsCom/Errors/GetOpenApiSpecError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[GetOpenApiSpecError](src/Cosmic/Errors/GetOpenApiSpecError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1480,9 +1475,9 @@ try
 }
 catch (ApiException<GetStatusError> ex)
 {
-    if (ex.Error.TryGetStatus500ErrorGetStatus(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // TODO: Handle 'error' of type Status500ErrorGetStatus
+        // TODO: Handle 'error' of type Error
     }
 }
 ```
@@ -1495,9 +1490,9 @@ catch (ApiException<GetStatusError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[StatusResponse](src/CosmicjsCom/Models/StatusResponse.cs)</code>
+**OnSuccess**: <code>[StatusResponse](src/Cosmic/Models/StatusResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/CosmicjsCom/Core/Exceptions/ApiException.cs)&lt;[GetStatusError](src/CosmicjsCom/Errors/GetStatusError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[GetStatusError](src/Cosmic/Errors/GetStatusError.cs)&gt;</code>
 
 </dd>
 </dl>

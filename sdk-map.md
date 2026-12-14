@@ -1,20 +1,20 @@
 <!-- Generated file — do not edit; regenerated with the SDK. -->
 
-# SDK map — Cosmicjs Com (.NET)
+# SDK map — Cosmic (.NET)
 
 > A generated table of contents for this SDK. Consult this map and its sub-pages to learn signatures, error types, and server/auth wiring **by lookup**. Model shapes and enum values are *not* duplicated here — the map names the file declaring each type; read the shape there. The compiler is the backstop: a wrong name fails to build.
 
 |  |  |
 | --- | --- |
-| SDK display name | Cosmicjs Com |
-| Root namespace | `CosmicjsCom` |
+| SDK display name | Cosmic |
+| Root namespace | `Cosmic` |
 | Target frameworks | `net10.0`, `netstandard2.0` (C# `LangVersion 14`, `Nullable enable`) |
 | API spec version | `3.0.0` |
 | Generator | APIMatic |
 
 Staleness check: the API spec version above changes when the SDK is regenerated from a new spec. If a lookup here fails to compile, trust the compiler and re-read the source file named in the row.
 
-All `Source` paths on this map and its sub-pages are relative to the **SDK root** — the directory holding this file — never to the page that carries them; the project file is `src/CosmicjsCom/CosmicjsCom.csproj`. Open them as-is from the SDK root, from any page; if the SDK sits under a subdirectory of a larger repo, prefix that subdirectory.
+All `Source` paths on this map and its sub-pages are relative to the **SDK root** — the directory holding this file — never to the page that carries them; the project file is `src/Cosmic/Cosmic.csproj`. Open them as-is from the SDK root, from any page; if the SDK sits under a subdirectory of a larger repo, prefix that subdirectory.
 
 ---
 
@@ -23,19 +23,19 @@ All `Source` paths on this map and its sub-pages are relative to the **SDK root*
 ```csharp
 var httpClient = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
 // TODO: configure more client options here
-var options = new CosmicjsComClientOptions
+var options = new CosmicClientOptions
 {
     ReadKey = "YOUR_API_KEY",
     WriteKey = "YOUR_BEARER_TOKEN",
     Environment = ServerEnvironment.Production,
 };
-var client = new CosmicjsComClient(httpClient, options);
+var client = new CosmicClient(httpClient, options);
 ```
 
-DI alternative (`services.AddCosmicjsComClient`):
+DI alternative (`services.AddCosmicClient`):
 
 ```csharp
-services.AddCosmicjsComClient(options =>
+services.AddCosmicClient(options =>
 {
     options.ReadKey = "YOUR_API_KEY";
     options.WriteKey = "YOUR_BEARER_TOKEN";
@@ -44,9 +44,9 @@ services.AddCosmicjsComClient(options =>
 });
 ```
 
-Every API group is a property on the client (e.g. `client.Blocks`). Source: `src/CosmicjsCom/CosmicjsComClient.cs`. The only constructor is `CosmicjsComClient(HttpClient httpClient, CosmicjsComClientOptions options)`.
+Every API group is a property on the client (e.g. `client.Blocks`). Source: `src/Cosmic/CosmicClient.cs`. The only constructor is `CosmicClient(HttpClient httpClient, CosmicClientOptions options)`.
 
-All `CosmicjsComClientOptions` properties (source: `src/CosmicjsCom/CosmicjsComClientOptions.cs`):
+All `CosmicClientOptions` properties (source: `src/Cosmic/CosmicClientOptions.cs`):
 
 | Property | Type |
 | --- | --- |
@@ -63,9 +63,9 @@ All `CosmicjsComClientOptions` properties (source: `src/CosmicjsCom/CosmicjsComC
 | `WriteKey` | `string?` |
 | `WriteKeyProvider` | `CredentialProvider<string>?` |
 
-`ServerEnvironment` (source: `src/CosmicjsCom/Servers/ServerEnvironment.cs`, namespace `CosmicjsCom.Servers`)
+`ServerEnvironment` (source: `src/Cosmic/Servers/ServerEnvironment.cs`, namespace `Cosmic.Servers`)
 
-`RetryOptions` members (namespace `CosmicjsCom.Core.Configuration` — add `using CosmicjsCom.Core.Configuration;`; source: `src/CosmicjsCom/Core/Configuration/RetryOptions.cs`; every member has a default, so set only what you change, and `RetryOptions.Disabled()` turns retries off):
+`RetryOptions` members (namespace `Cosmic.Core.Configuration` — add `using Cosmic.Core.Configuration;`; source: `src/Cosmic/Core/Configuration/RetryOptions.cs`; every member has a default, so set only what you change, and `RetryOptions.Disabled()` turns retries off):
 
 | Member | Type | Default |
 | --- | --- | --- |
@@ -80,21 +80,21 @@ All `CosmicjsComClientOptions` properties (source: `src/CosmicjsCom/CosmicjsComC
 
 ## Error-handling model (read once — applies to every operation)
 
-Operations are **throw-based**. On an error status the SDK throws `ApiException<TError>` (`src/CosmicjsCom/Core/Exceptions/ApiException.cs`, namespace `CosmicjsCom.Core.Exceptions`) exposing `.Error` of type `TError` beside the `StatusCode`, `Headers` and `ContentType` of the response. There are two cases:
+Operations are **throw-based**. On an error status the SDK throws `ApiException<TError>` (`src/Cosmic/Core/Exceptions/ApiException.cs`, namespace `Cosmic.Core.Exceptions`) exposing `.Error` of type `TError` beside the `StatusCode`, `Headers` and `ContentType` of the response. There are two cases:
 
-- **Case A — typed error.** `TError` is a generated `…Error : ApiError` class (namespace `CosmicjsCom.Errors`) with status-specific `TryGet…(out …)` accessors (each returns `true` when that shape is present) plus the inherited `TryGetRawError([NotNullWhen(true)] out RawError? error)` fallback, and an exhaustive `Match` pair — `Match<TResult>(Func<T, TResult> on{Arm}…, Func<RawError, TResult> otherwise)` and its `Action` twin — with one `on…` arm per accessor, in the ordinal order of their names, and a required `otherwise` that receives the `RawError` of a status the operation does not declare. The operation blocks name the exact `TryGet…` methods and the HTTP status each maps to.
-- **Case B — raw error.** `TError` is `RawError` (`src/CosmicjsCom/Core/ErrorResponse/RawError.cs`, namespace `CosmicjsCom.Core.ErrorResponse`): `StatusCode: HttpStatusCode` · `ReadAsBytes(): ReadOnlyMemory<byte>` · `ReadAsString(): string` · `ReadAsJson<T>(): T?`.
+- **Case A — typed error.** `TError` is a generated `…Error : ApiError` class (namespace `Cosmic.Errors`) with status-specific `TryGet…(out …)` accessors (each returns `true` when that shape is present) plus the inherited `TryGetRawError([NotNullWhen(true)] out RawError? error)` fallback, and an exhaustive `Match` pair — `Match<TResult>(Func<T, TResult> on{Arm}…, Func<RawError, TResult> otherwise)` and its `Action` twin — with one `on…` arm per accessor, in the ordinal order of their names, and a required `otherwise` that receives the `RawError` of a status the operation does not declare. The operation blocks name the exact `TryGet…` methods and the HTTP status each maps to.
+- **Case B — raw error.** `TError` is `RawError` (`src/Cosmic/Core/ErrorResponse/RawError.cs`, namespace `Cosmic.Core.ErrorResponse`): `StatusCode: HttpStatusCode` · `ReadAsBytes(): ReadOnlyMemory<byte>` · `ReadAsString(): string` · `ReadAsJson<T>(): T?`.
 
-⚠ Each of the three lives in its own namespace. `src/CosmicjsCom/Core/` holds several namespaces, so a catch block naming `ApiException<T>`, a typed `{Operation}Error` and `RawError` together needs a `using` for each.
+⚠ Each of the three lives in its own namespace. `src/Cosmic/Core/` holds several namespaces, so a catch block naming `ApiException<T>`, a typed `{Operation}Error` and `RawError` together needs a `using` for each.
 
-`ApiException<TError>` is one leaf of the `SdkException` family (`src/CosmicjsCom/Core/Exceptions/SdkException.cs`): a request that produced no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match its declared type as `ResponseDeserializationException`, and a required credential that is not configured, or one that could not be applied, as `AuthSchemeException`. Every one of them names the failed call. The full table is in [README → Error Handling](README.md#error-handling).
+`ApiException<TError>` is one leaf of the `SdkException` family (`src/Cosmic/Core/Exceptions/SdkException.cs`): a request that produced no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match its declared type as `ResponseDeserializationException`, and a required credential that is not configured, or one that could not be applied, as `AuthSchemeException`. Every one of them names the failed call. The full table is in [README → Error Handling](README.md#error-handling).
 
-Core error types (`src/CosmicjsCom/Core/ErrorResponse/`) — public members with their **declared types**, verbatim from source:
+Core error types (`src/Cosmic/Core/ErrorResponse/`) — public members with their **declared types**, verbatim from source:
 
 | Type | Public members | Source |
 | --- | --- | --- |
-| `ApiError` — abstract base of the 21 typed error classes in `src/CosmicjsCom/Errors/` | `TryGetRawError([NotNullWhen(true)] out RawError? error): bool` | `src/CosmicjsCom/Core/ErrorResponse/ApiError.cs` |
-| `RawError` | `StatusCode: HttpStatusCode` · `ReadAsBytes(): ReadOnlyMemory<byte>` · `ReadAsString(): string` · `ReadAsJson<T>(): T?` | `src/CosmicjsCom/Core/ErrorResponse/RawError.cs` |
+| `ApiError` — abstract base of the 21 typed error classes in `src/Cosmic/Errors/` | `TryGetRawError([NotNullWhen(true)] out RawError? error): bool` | `src/Cosmic/Core/ErrorResponse/ApiError.cs` |
+| `RawError` | `StatusCode: HttpStatusCode` · `ReadAsBytes(): ReadOnlyMemory<byte>` · `ReadAsString(): string` · `ReadAsJson<T>(): T?` | `src/Cosmic/Core/ErrorResponse/RawError.cs` |
 
 Every accessor over a reference-type payload, on a typed error and on a `OneOf`/`AnyOf` union alike, is `[NotNullWhen(true)] out T?`: read the value inside the `if`, where the compiler has narrowed it; a value-type payload (`long`, `JsonElement`) stays a bare `out`.
 
@@ -108,9 +108,9 @@ try
 catch (ApiException<ListBlocksError> ex)
 {
     // Case A — typed error
-    if (ex.Error.TryGetBucketsBlocks401ErrorListBlocks(out var error))
+    if (ex.Error.TryGetError(out var error))
     {
-        // Handle 401
+        // Handle 401, 402, 404, 429, 500
     }
     else if (ex.Error.TryGetRawError(out var raw))
     {
@@ -159,15 +159,15 @@ Each links to a sub-page with one row per operation: signature, the request reco
 
 ## Models — where they live, how to build them
 
-**Shapes live only in the source.** Every file under `src/CosmicjsCom/Models/`, `src/CosmicjsCom/Errors/` and `src/CosmicjsCom/Requests/` declares exactly one public type, named after the file, and no two share a name — so a type name *is* its path. Take it from the operation's **Type sources** table, or build it from the kind's directory below. Never grep for a type.
+**Shapes live only in the source.** Every file under `src/Cosmic/Models/`, `src/Cosmic/Errors/` and `src/Cosmic/Requests/` declares exactly one public type, named after the file, and no two share a name — so a type name *is* its path. Take it from the operation's **Type sources** table, or build it from the kind's directory below. Never grep for a type.
 
 | Group | Count | Directory (file = `<TypeName>.cs`) |
 | --- | --- | --- |
-| Records (plain `record` data models) | 132 | `src/CosmicjsCom/Models/` |
-| Unions (`AnyOf`) — variant factories + `TryGet…` + `Match` | 7 | `src/CosmicjsCom/Models/AnyOf/` |
-| Enums (`OpenStringEnum<T>` / `OpenIntEnum<T>`) — C# member names + wire values | 9 | `src/CosmicjsCom/Models/Enums/` |
-| Typed error classes (`: ApiError`, one per Case A operation) | 21 | `src/CosmicjsCom/Errors/` |
-| Request records (one per operation that takes input; never serialized) | 19 | `src/CosmicjsCom/Requests/` — a controller's records sit in a folder named after it (an operation with several tags is filed under the first tag it declares) |
+| Records (plain `record` data models) | 30 | `src/Cosmic/Models/` |
+| Unions (`AnyOf`) — variant factories + `TryGet…` + `Match` | 7 | `src/Cosmic/Models/AnyOf/` |
+| Enums (`OpenStringEnum<T>` / `OpenIntEnum<T>`) — C# member names + wire values | 6 | `src/Cosmic/Models/Enums/` |
+| Typed error classes (`: ApiError`, one per Case A operation) | 21 | `src/Cosmic/Errors/` |
+| Request records (one per operation that takes input; never serialized) | 19 | `src/Cosmic/Requests/` — a controller's records sit in a folder named after it (an operation with several tags is filed under the first tag it declares) |
 
 Conventions: records are immutable, `init`-only; `required` properties must be set in the object initializer; `T?` is optional. A field's wire name is its `[JsonPropertyName]` and often differs from the C# name (`AmountInCents` ↔ `amount_in_cents`) — read it off the property, don't derive it. `OneOf`/`AnyOf` unions wrap `Optional<T>` variants — build via static factory or implicit conversion, read one variant via `TryGet…(out …)` or branch over all of them with the generated `Match`, which takes one `on{Variant}` handler per variant in declaration order and then `otherwise`, which receives the raw `JsonElement` of a value the SDK could not place: unions are open on read, so an unrecognised discriminator value or a body no variant accepts lands in `TryGetUnknown(out JsonElement)` and re-serializes verbatim; pass handlers by name, and treat an added or moved variant as a breaking change; `AllOf` compositions are not unions — every constituent is a `required` property, so set them all, and those constituent properties carry no `[JsonPropertyName]` and have no wire name of their own, because the generated converter flattens each constituent's own fields directly into the one parent JSON object. Enums are **not** C# enums — use the static members, whose names are PascalCase even when the wire value isn't (`CollectionMethod.Invoice`, not `.invoice`); there is no public factory, so resolve a raw value with `TryGetKnownValue` and branch with the generated `Match`, whose `otherwise` arm receives any value the SDK does not declare.
 
@@ -175,13 +175,13 @@ Namespaces by content type (add `using` accordingly):
 
 | Contents | Namespace |
 | --- | --- |
-| Client & options (root) | `CosmicjsCom` |
-| Operation controllers (`src/CosmicjsCom/Api/`) | `CosmicjsCom.Api` |
-| Records (`src/CosmicjsCom/Models/`) | `CosmicjsCom.Models` |
-| Enums (`src/CosmicjsCom/Models/Enums/`) | `CosmicjsCom.Models.Enums` |
-| AnyOf unions (`src/CosmicjsCom/Models/AnyOf/`) | `CosmicjsCom.Models.AnyOf` |
-| Error classes (`src/CosmicjsCom/Errors/`) | `CosmicjsCom.Errors` |
-| Request records (`src/CosmicjsCom/Requests/`) | `CosmicjsCom.Requests` — plus `.<Controller>` for a controller's records (an operation with several tags is filed under the first tag it declares) |
+| Client & options (root) | `Cosmic` |
+| Operation controllers (`src/Cosmic/Api/`) | `Cosmic.Api` |
+| Records (`src/Cosmic/Models/`) | `Cosmic.Models` |
+| Enums (`src/Cosmic/Models/Enums/`) | `Cosmic.Models.Enums` |
+| AnyOf unions (`src/Cosmic/Models/AnyOf/`) | `Cosmic.Models.AnyOf` |
+| Error classes (`src/Cosmic/Errors/`) | `Cosmic.Errors` |
+| Request records (`src/Cosmic/Requests/`) | `Cosmic.Requests` — plus `.<Controller>` for a controller's records (an operation with several tags is filed under the first tag it declares) |
 
 ---
 
@@ -200,11 +200,11 @@ Operation blocks name their credential in an **Auth** bullet; an operation whose
 
 A required credential you never configured fails the call with `AuthSchemeException` before anything is sent, so a `401` on an operation that requires a credential means the server rejected the one that was sent. A credential option left `null` is read from an environment variable when the client is constructed; the README's **Credentials from environment variables** table names them. A value set in code always wins, including the placeholder assignments in the **Getting a client** sample; delete the line for any credential you supply through an environment variable.
 
-**Environments.** `options.Environment` selects the target environment (`src/CosmicjsCom/Servers/ServerEnvironment.cs`):
+**Environments.** `options.Environment` selects the target environment (`src/Cosmic/Servers/ServerEnvironment.cs`):
 
-| Environment | Value | Hosting |
-| --- | --- | --- |
-| `ServerEnvironment.Production` *(default)* | `production` | Production |
+| Environment | Hosting |
+| --- | --- |
+| `ServerEnvironment.Production` *(default)* | Production |
 
 **1 server group.** Base-URL templates and override points (`options.Server.…`):
 
