@@ -13,6 +13,7 @@ Accessor: `client.MediaApi` · Source: `src/Cosmic/Api/MediaApi.cs` · 4 operati
   - required: `Slug`, `MediaId`
 - **Query params (wire ← C#)**: `trigger_webhook` ← `TriggerWebhook`
 - **Returns**: `MessageResponse`
+- **Result**: `Task<ApiResult<MessageResponse, DeleteMediaError>> DeleteMediaAsResult(DeleteMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteMediaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 402, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.MediaApi` · Source: `src/Cosmic/Api/MediaApi.cs` · 4 operati
   - required: `Slug`, `MediaId`
 - **Query params (wire ← C#)**: `read_key` ← `ReadKey`, `props` ← `Props`, `useCache` ← `UseCache`, `pretty` ← `Pretty`
 - **Returns**: `MediaResponse`
+- **Result**: `Task<ApiResult<MediaResponse, GetMediaError>> GetMediaAsResult(GetMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMediaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 402, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.MediaApi` · Source: `src/Cosmic/Api/MediaApi.cs` · 4 operati
   - required: `Slug`
 - **Query params (wire ← C#)**: `read_key` ← `ReadKey`, `query` ← `Query`, `props` ← `Props`, `sort` ← `Sort`, `limit` ← `Limit`, `skip` ← `Skip`, `useCache` ← `UseCache`, `pretty` ← `Pretty`
 - **Returns**: `MediaListResponse`
+- **Result**: `Task<ApiResult<MediaListResponse, ListMediaError>> ListMediaAsResult(ListMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListMediaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 402, 404, 413, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -64,6 +67,7 @@ Accessor: `client.MediaApi` · Source: `src/Cosmic/Api/MediaApi.cs` · 4 operati
 - **Signature**: `UpdateMedia(UpdateMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Slug`, `MediaId`, `Body`
 - **Returns**: `MediaResponse`
+- **Result**: `Task<ApiResult<MediaResponse, UpdateMediaError>> UpdateMediaAsResult(UpdateMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateMediaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 402, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

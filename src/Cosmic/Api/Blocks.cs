@@ -54,4 +54,30 @@ public sealed class Blocks
             _auth.ReadKey,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// List content Blocks
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="BlocksResponse"/> of <see cref="ListBlocksError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve the content Blocks configured on the Bucket. Returns an empty array when the Bucket has none.
+    /// </remarks>
+    public Task<ApiResult<BlocksResponse, ListBlocksError>> ListBlocksAsResult(ListBlocksRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/buckets/{slug}/blocks"),
+            [new TemplateParam("slug", request.Slug)],
+            [new Param("read_key", request.ReadKey), new Param("pretty", request.Pretty)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<BlocksResponse>(),
+            ListBlocksError.Response,
+            _auth.ReadKey,
+            requestOptions,
+            cancellationToken);
 }

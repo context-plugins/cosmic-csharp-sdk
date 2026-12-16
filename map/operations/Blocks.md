@@ -13,6 +13,7 @@ Accessor: `client.Blocks` · Source: `src/Cosmic/Api/Blocks.cs` · 1 operation
   - required: `Slug`
 - **Query params (wire ← C#)**: `read_key` ← `ReadKey`, `pretty` ← `Pretty`
 - **Returns**: `BlocksResponse`
+- **Result**: `Task<ApiResult<BlocksResponse, ListBlocksError>> ListBlocksAsResult(ListBlocksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListBlocksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 402, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

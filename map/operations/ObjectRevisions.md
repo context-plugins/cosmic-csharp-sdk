@@ -12,6 +12,7 @@ Accessor: `client.ObjectRevisions` · Source: `src/Cosmic/Api/ObjectRevisions.cs
 - **Signature**: `CreateObjectRevision(CreateObjectRevisionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Slug`, `ObjectId`, `Body`
 - **Returns**: `RevisionResponse`
+- **Result**: `Task<ApiResult<RevisionResponse, CreateObjectRevisionError>> CreateObjectRevisionAsResult(CreateObjectRevisionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateObjectRevisionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 402, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.ObjectRevisions` · Source: `src/Cosmic/Api/ObjectRevisions.cs
   - required: `Slug`, `ObjectId`, `RevisionId`
 - **Query params (wire ← C#)**: `read_key` ← `ReadKey`, `preview_token` ← `PreviewToken`, `props` ← `Props`, `useCache` ← `UseCache`, `pretty` ← `Pretty`
 - **Returns**: `RevisionResponse`
+- **Result**: `Task<ApiResult<RevisionResponse, GetObjectRevisionError>> GetObjectRevisionAsResult(GetObjectRevisionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetObjectRevisionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 402, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.ObjectRevisions` · Source: `src/Cosmic/Api/ObjectRevisions.cs
   - required: `Slug`, `ObjectId`
 - **Query params (wire ← C#)**: `read_key` ← `ReadKey`, `preview_token` ← `PreviewToken`, `props` ← `Props`, `sort` ← `Sort`, `limit` ← `Limit`, `skip` ← `Skip`, `useCache` ← `UseCache`, `pretty` ← `Pretty`
 - **Returns**: `RevisionListResponse`
+- **Result**: `Task<ApiResult<RevisionListResponse, ListObjectRevisionsError>> ListObjectRevisionsAsResult(ListObjectRevisionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListObjectRevisionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 402, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

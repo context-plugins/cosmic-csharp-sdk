@@ -12,6 +12,7 @@ Accessor: `client.ObjectTypes` · Source: `src/Cosmic/Api/ObjectTypes.cs` · 5 o
 - **Signature**: `CreateObjectType(CreateObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Slug`, `Body`
 - **Returns**: `ObjectTypeResponse`
+- **Result**: `Task<ApiResult<ObjectTypeResponse, CreateObjectTypeError>> CreateObjectTypeAsResult(CreateObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateObjectTypeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 402, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.ObjectTypes` · Source: `src/Cosmic/Api/ObjectTypes.cs` · 5 o
   - required: `Slug`, `TypeSlug`
 - **Query params (wire ← C#)**: `trigger_webhook` ← `TriggerWebhook`
 - **Returns**: `MessageResponse`
+- **Result**: `Task<ApiResult<MessageResponse, DeleteObjectTypeError>> DeleteObjectTypeAsResult(DeleteObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteObjectTypeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 402, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.ObjectTypes` · Source: `src/Cosmic/Api/ObjectTypes.cs` · 5 o
   - required: `Slug`, `TypeSlug`
 - **Query params (wire ← C#)**: `read_key` ← `ReadKey`, `pretty` ← `Pretty`
 - **Returns**: `ObjectTypeResponse`
+- **Result**: `Task<ApiResult<ObjectTypeResponse, GetObjectTypeError>> GetObjectTypeAsResult(GetObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetObjectTypeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 402, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -64,6 +67,7 @@ Accessor: `client.ObjectTypes` · Source: `src/Cosmic/Api/ObjectTypes.cs` · 5 o
   - required: `Slug`
 - **Query params (wire ← C#)**: `read_key` ← `ReadKey`, `pretty` ← `Pretty`
 - **Returns**: `ObjectTypeListResponse`
+- **Result**: `Task<ApiResult<ObjectTypeListResponse, ListObjectTypesError>> ListObjectTypesAsResult(ListObjectTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListObjectTypesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 402, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.ObjectTypes` · Source: `src/Cosmic/Api/ObjectTypes.cs` · 5 o
 - **Signature**: `UpdateObjectType(UpdateObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Slug`, `TypeSlug`, `Body`
 - **Returns**: `ObjectTypeResponse`
+- **Result**: `Task<ApiResult<ObjectTypeResponse, UpdateObjectTypeError>> UpdateObjectTypeAsResult(UpdateObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateObjectTypeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 402, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -57,6 +57,32 @@ public sealed class ObjectRevisions
             cancellationToken);
 
     /// <summary>
+    /// Add a revision to an Object
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RevisionResponse"/> of <see cref="CreateObjectRevisionError"/> instance.</returns>
+    /// <remarks>
+    /// Create a new revision of an Object without publishing it. The revision is created with status <c>draft</c>; publish it by updating the Object itself with <c>status: published</c>. Use this to stage an edit for review rather than changing live content.
+    /// </remarks>
+    public Task<ApiResult<RevisionResponse, CreateObjectRevisionError>> CreateObjectRevisionAsResult(CreateObjectRevisionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/buckets/{slug}/objects/{object_id}/revisions"),
+            [new TemplateParam("slug", request.Slug), new TemplateParam("object_id", request.ObjectId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RevisionResponse>(),
+            CreateObjectRevisionError.Response,
+            _auth.WriteKey,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a single revision
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -94,6 +120,42 @@ public sealed class ObjectRevisions
             cancellationToken);
 
     /// <summary>
+    /// Get a single revision
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RevisionResponse"/> of <see cref="GetObjectRevisionError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve one revision of an Object by its id, including the <c>metadata</c> values as they were at that point in history.
+    /// </remarks>
+    public Task<ApiResult<RevisionResponse, GetObjectRevisionError>> GetObjectRevisionAsResult(GetObjectRevisionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/buckets/{slug}/objects/{object_id}/revisions/{revision_id}"),
+            [
+                new TemplateParam("slug", request.Slug),
+                new TemplateParam("object_id", request.ObjectId),
+                new TemplateParam("revision_id", request.RevisionId),
+            ],
+            [
+                new Param("read_key", request.ReadKey),
+                new Param("preview_token", request.PreviewToken),
+                new Param("props", request.Props),
+                new Param("useCache", request.UseCache),
+                new Param("pretty", request.Pretty),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<RevisionResponse>(),
+            GetObjectRevisionError.Response,
+            _auth.ReadKey,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List an Object's revisions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -108,6 +170,41 @@ public sealed class ObjectRevisions
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/buckets/{slug}/objects/{object_id}/revisions"),
+            [new TemplateParam("slug", request.Slug), new TemplateParam("object_id", request.ObjectId)],
+            [
+                new Param("read_key", request.ReadKey),
+                new Param("preview_token", request.PreviewToken),
+                new Param("props", request.Props),
+                new Param("sort", request.Sort),
+                new Param("limit", request.Limit),
+                new Param("skip", request.Skip),
+                new Param("useCache", request.UseCache),
+                new Param("pretty", request.Pretty),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<RevisionListResponse>(),
+            ListObjectRevisionsError.Response,
+            _auth.ReadKey,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List an Object's revisions
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RevisionListResponse"/> of <see cref="ListObjectRevisionsError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve the version history of an Object, newest first by default. Revisions are immutable.
+    /// </remarks>
+    public Task<ApiResult<RevisionListResponse, ListObjectRevisionsError>> ListObjectRevisionsAsResult(ListObjectRevisionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/buckets/{slug}/objects/{object_id}/revisions"),
             [new TemplateParam("slug", request.Slug), new TemplateParam("object_id", request.ObjectId)],
             [

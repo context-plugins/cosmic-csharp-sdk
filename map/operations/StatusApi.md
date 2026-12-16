@@ -10,6 +10,7 @@ Accessor: `client.StatusApi` · Source: `src/Cosmic/Api/StatusApi.cs` · 2 opera
 
 - **Signature**: `GetOpenApiSpec(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `OpenapiJsonResponse`
+- **Result**: `Task<ApiResult<OpenapiJsonResponse, GetOpenApiSpecError>> GetOpenApiSpecAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetOpenApiSpecError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -23,6 +24,7 @@ Accessor: `client.StatusApi` · Source: `src/Cosmic/Api/StatusApi.cs` · 2 opera
 
 - **Signature**: `GetStatus(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StatusResponse`
+- **Result**: `Task<ApiResult<StatusResponse, GetStatusError>> GetStatusAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -57,6 +57,32 @@ public sealed class MediaApi
             cancellationToken);
 
     /// <summary>
+    /// Delete a media item
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="MessageResponse"/> of <see cref="DeleteMediaError"/> instance.</returns>
+    /// <remarks>
+    /// Delete a media item from the Bucket. The file is removed from storage and the CDN caches are purged, so its URL stops working. Objects and Metafields that reference the media are not updated automatically: clear those references yourself. This is destructive and not reversible through the API.
+    /// </remarks>
+    public Task<ApiResult<MessageResponse, DeleteMediaError>> DeleteMediaAsResult(DeleteMediaRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/buckets/{slug}/media/{media_id}"),
+            [new TemplateParam("slug", request.Slug), new TemplateParam("media_id", request.MediaId)],
+            [new Param("trigger_webhook", request.TriggerWebhook)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<MessageResponse>(),
+            DeleteMediaError.Response,
+            _auth.WriteKey,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a media item by id
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -71,6 +97,37 @@ public sealed class MediaApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/buckets/{slug}/media/{media_id}"),
+            [new TemplateParam("slug", request.Slug), new TemplateParam("media_id", request.MediaId)],
+            [
+                new Param("read_key", request.ReadKey),
+                new Param("props", request.Props),
+                new Param("useCache", request.UseCache),
+                new Param("pretty", request.Pretty),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<MediaResponse>(),
+            GetMediaError.Response,
+            _auth.ReadKey,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get a media item by id
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="MediaResponse"/> of <see cref="GetMediaError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a single media item by its id. To fetch by file name instead, query the media list endpoint with <c>query={"name":"..."}</c>.
+    /// </remarks>
+    public Task<ApiResult<MediaResponse, GetMediaError>> GetMediaAsResult(GetMediaRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/buckets/{slug}/media/{media_id}"),
             [new TemplateParam("slug", request.Slug), new TemplateParam("media_id", request.MediaId)],
             [
@@ -128,6 +185,44 @@ public sealed class MediaApi
             cancellationToken);
 
     /// <summary>
+    /// List and query media
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="MediaListResponse"/> of <see cref="ListMediaError"/> instance.</returns>
+    /// <remarks>
+    /// Query media in the Bucket. This is also how you fetch a single media item by name: pass <c>query={"name":"7f9403a32f29-toucan.jpg"}</c>.
+    /// <para>
+    /// The <c>name</c> of a media item is the value you assign to a File or Image Metafield when creating or updating an Object. Upload is not part of this host: <c>POST /v3/buckets/{slug}/media</c> is served by <c>https://workers.cosmicjs.com</c>.
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<MediaListResponse, ListMediaError>> ListMediaAsResult(ListMediaRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/buckets/{slug}/media"),
+            [new TemplateParam("slug", request.Slug)],
+            [
+                new Param("read_key", request.ReadKey),
+                new Param("query", request.Query),
+                new Param("props", request.Props),
+                new Param("sort", request.Sort),
+                new Param("limit", request.Limit),
+                new Param("skip", request.Skip),
+                new Param("useCache", request.UseCache),
+                new Param("pretty", request.Pretty),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<MediaListResponse>(),
+            ListMediaError.Response,
+            _auth.ReadKey,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update media metadata
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -142,6 +237,32 @@ public sealed class MediaApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/buckets/{slug}/media/{media_id}"),
+            [new TemplateParam("slug", request.Slug), new TemplateParam("media_id", request.MediaId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<MediaResponse>(),
+            UpdateMediaError.Response,
+            _auth.WriteKey,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update media metadata
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="MediaResponse"/> of <see cref="UpdateMediaError"/> instance.</returns>
+    /// <remarks>
+    /// Update the folder, alt text, or user metadata on a media item. The underlying file is not replaced: to change the file, upload a new one via <c>https://workers.cosmicjs.com</c> and repoint the referencing Metafields.
+    /// </remarks>
+    public Task<ApiResult<MediaResponse, UpdateMediaError>> UpdateMediaAsResult(UpdateMediaRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/buckets/{slug}/media/{media_id}"),
             [new TemplateParam("slug", request.Slug), new TemplateParam("media_id", request.MediaId)],
             [],

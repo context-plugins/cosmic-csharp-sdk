@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<ListBlocksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Blocks.ListBlocksAsResult(new ListBlocksRequest { Slug = "my-bucket" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BlocksResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -67,6 +91,8 @@ catch (ApiException<ListBlocksError> ex)
 **OnSuccess**: <code>[BlocksResponse](src/Cosmic/Models/BlocksResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[ListBlocksError](src/Cosmic/Errors/ListBlocksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BlocksResponse, ListBlocksError&gt;&gt; ListBlocksAsResult(ListBlocksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -123,6 +149,34 @@ catch (ApiException<DeleteMediaError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MediaApi.DeleteMediaAsResult(new DeleteMediaRequest
+{
+    Slug = "my-bucket",
+    MediaId = "602fd622853cca45f4c9fd96",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MessageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -141,6 +195,8 @@ catch (ApiException<DeleteMediaError> ex)
 **OnSuccess**: <code>[MessageResponse](src/Cosmic/Models/MessageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[DeleteMediaError](src/Cosmic/Errors/DeleteMediaError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MessageResponse, DeleteMediaError&gt;&gt; DeleteMediaAsResult(DeleteMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -194,6 +250,35 @@ catch (ApiException<GetMediaError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MediaApi.GetMediaAsResult(new GetMediaRequest
+{
+    Slug = "my-bucket",
+    MediaId = "602fd622853cca45f4c9fd96",
+    Props = "id,slug,title,metadata.content,metadata.image.imgix_url",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MediaResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -212,6 +297,8 @@ catch (ApiException<GetMediaError> ex)
 **OnSuccess**: <code>[MediaResponse](src/Cosmic/Models/MediaResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[GetMediaError](src/Cosmic/Errors/GetMediaError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MediaResponse, GetMediaError&gt;&gt; GetMediaAsResult(GetMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -267,6 +354,35 @@ catch (ApiException<ListMediaError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MediaApi.ListMediaAsResult(new ListMediaRequest
+{
+    Slug = "my-bucket",
+    Query = "{\"type\":\"blog-posts\",\"metadata.featured\":true}",
+    Props = "id,slug,title,metadata.content,metadata.image.imgix_url",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MediaListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -285,6 +401,8 @@ catch (ApiException<ListMediaError> ex)
 **OnSuccess**: <code>[MediaListResponse](src/Cosmic/Models/MediaListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[ListMediaError](src/Cosmic/Errors/ListMediaError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MediaListResponse, ListMediaError&gt;&gt; ListMediaAsResult(ListMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -338,6 +456,35 @@ catch (ApiException<UpdateMediaError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MediaApi.UpdateMediaAsResult(new UpdateMediaRequest
+{
+    Slug = "my-bucket",
+    MediaId = "602fd622853cca45f4c9fd96",
+    Body = new MediaUpdate { Folder = "national-parks", AltText = "Picture of Grand Teton National Park" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MediaResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -356,6 +503,8 @@ catch (ApiException<UpdateMediaError> ex)
 **OnSuccess**: <code>[MediaResponse](src/Cosmic/Models/MediaResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[UpdateMediaError](src/Cosmic/Errors/UpdateMediaError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MediaResponse, UpdateMediaError&gt;&gt; UpdateMediaAsResult(UpdateMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -418,6 +567,40 @@ catch (ApiException<CreateObjectRevisionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ObjectRevisions.CreateObjectRevisionAsResult(new CreateObjectRevisionRequest
+{
+    Slug = "my-bucket",
+    ObjectId = "5ff75368c2dfa81a91695cec",
+    Body = new RevisionCreate
+    {
+        Title = "Updated Blog Post Title",
+        Status = Status.Draft,
+        Metadata = new Dictionary<string, JsonElement>(),
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RevisionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -436,6 +619,8 @@ catch (ApiException<CreateObjectRevisionError> ex)
 **OnSuccess**: <code>[RevisionResponse](src/Cosmic/Models/RevisionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[CreateObjectRevisionError](src/Cosmic/Errors/CreateObjectRevisionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RevisionResponse, CreateObjectRevisionError&gt;&gt; CreateObjectRevisionAsResult(CreateObjectRevisionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -490,6 +675,36 @@ catch (ApiException<GetObjectRevisionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ObjectRevisions.GetObjectRevisionAsResult(new GetObjectRevisionRequest
+{
+    Slug = "my-bucket",
+    ObjectId = "5ff75368c2dfa81a91695cec",
+    RevisionId = "64fe8a1b24090e0008683e53",
+    Props = "id,slug,title,metadata.content,metadata.image.imgix_url",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RevisionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -508,6 +723,8 @@ catch (ApiException<GetObjectRevisionError> ex)
 **OnSuccess**: <code>[RevisionResponse](src/Cosmic/Models/RevisionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[GetObjectRevisionError](src/Cosmic/Errors/GetObjectRevisionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RevisionResponse, GetObjectRevisionError&gt;&gt; GetObjectRevisionAsResult(GetObjectRevisionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -561,6 +778,35 @@ catch (ApiException<ListObjectRevisionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ObjectRevisions.ListObjectRevisionsAsResult(new ListObjectRevisionsRequest
+{
+    Slug = "my-bucket",
+    ObjectId = "5ff75368c2dfa81a91695cec",
+    Props = "id,slug,title,metadata.content,metadata.image.imgix_url",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RevisionListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -579,6 +825,8 @@ catch (ApiException<ListObjectRevisionsError> ex)
 **OnSuccess**: <code>[RevisionListResponse](src/Cosmic/Models/RevisionListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[ListObjectRevisionsError](src/Cosmic/Errors/ListObjectRevisionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RevisionListResponse, ListObjectRevisionsError&gt;&gt; ListObjectRevisionsAsResult(ListObjectRevisionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -635,6 +883,34 @@ catch (ApiException<CreateObjectTypeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ObjectTypes.CreateObjectTypeAsResult(new CreateObjectTypeRequest
+{
+    Slug = "my-bucket",
+    Body = new ObjectTypeCreate { Title = "Motorcycles" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ObjectTypeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -653,6 +929,8 @@ catch (ApiException<CreateObjectTypeError> ex)
 **OnSuccess**: <code>[ObjectTypeResponse](src/Cosmic/Models/ObjectTypeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[CreateObjectTypeError](src/Cosmic/Errors/CreateObjectTypeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ObjectTypeResponse, CreateObjectTypeError&gt;&gt; CreateObjectTypeAsResult(CreateObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -705,6 +983,34 @@ catch (ApiException<DeleteObjectTypeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ObjectTypes.DeleteObjectTypeAsResult(new DeleteObjectTypeRequest
+{
+    Slug = "my-bucket",
+    TypeSlug = "blog-posts",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MessageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -723,6 +1029,8 @@ catch (ApiException<DeleteObjectTypeError> ex)
 **OnSuccess**: <code>[MessageResponse](src/Cosmic/Models/MessageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[DeleteObjectTypeError](src/Cosmic/Errors/DeleteObjectTypeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MessageResponse, DeleteObjectTypeError&gt;&gt; DeleteObjectTypeAsResult(DeleteObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -775,6 +1083,34 @@ catch (ApiException<GetObjectTypeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ObjectTypes.GetObjectTypeAsResult(new GetObjectTypeRequest
+{
+    Slug = "my-bucket",
+    TypeSlug = "blog-posts",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ObjectTypeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -793,6 +1129,8 @@ catch (ApiException<GetObjectTypeError> ex)
 **OnSuccess**: <code>[ObjectTypeResponse](src/Cosmic/Models/ObjectTypeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[GetObjectTypeError](src/Cosmic/Errors/GetObjectTypeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ObjectTypeResponse, GetObjectTypeError&gt;&gt; GetObjectTypeAsResult(GetObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -841,6 +1179,30 @@ catch (ApiException<ListObjectTypesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ObjectTypes.ListObjectTypesAsResult(new ListObjectTypesRequest { Slug = "my-bucket" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ObjectTypeListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -859,6 +1221,8 @@ catch (ApiException<ListObjectTypesError> ex)
 **OnSuccess**: <code>[ObjectTypeListResponse](src/Cosmic/Models/ObjectTypeListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[ListObjectTypesError](src/Cosmic/Errors/ListObjectTypesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ObjectTypeListResponse, ListObjectTypesError&gt;&gt; ListObjectTypesAsResult(ListObjectTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -912,6 +1276,35 @@ catch (ApiException<UpdateObjectTypeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ObjectTypes.UpdateObjectTypeAsResult(new UpdateObjectTypeRequest
+{
+    Slug = "my-bucket",
+    TypeSlug = "blog-posts",
+    Body = new ObjectTypeUpdate { Title = "Motorcycles", Singular = "Motorcycle", Slug = "motorcycles" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ObjectTypeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -930,6 +1323,8 @@ catch (ApiException<UpdateObjectTypeError> ex)
 **OnSuccess**: <code>[ObjectTypeResponse](src/Cosmic/Models/ObjectTypeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[UpdateObjectTypeError](src/Cosmic/Errors/UpdateObjectTypeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ObjectTypeResponse, UpdateObjectTypeError&gt;&gt; UpdateObjectTypeAsResult(UpdateObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -998,6 +1393,46 @@ catch (ApiException<BatchObjectsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Objects.BatchObjectsAsResult(new BatchObjectsRequest
+{
+    Slug = "my-bucket",
+    Body = new BatchRequest
+    {
+        Operations = [
+            new BatchOperation { Method = Method.Add, Object = new Dictionary<string, JsonElement>() },
+            new BatchOperation
+            {
+                Method = Method.Edit,
+                ObjectId = "5ff75368c2dfa81a91695cec",
+                Object = new Dictionary<string, JsonElement>(),
+            },
+            new BatchOperation { Method = Method.Delete, ObjectId = "5ff75368c2dfa81a91695ced" },
+        ],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1016,6 +1451,8 @@ catch (ApiException<BatchObjectsError> ex)
 **OnSuccess**: <code>[BatchResponse](src/Cosmic/Models/BatchResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[BatchObjectsError](src/Cosmic/Errors/BatchObjectsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchResponse, BatchObjectsError&gt;&gt; BatchObjectsAsResult(BatchObjectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1073,6 +1510,39 @@ catch (ApiException<CreateObjectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Objects.CreateObjectAsResult(new CreateObjectRequest
+{
+    Slug = "my-bucket",
+    Body = new ObjectCreate
+    {
+        Title = "Blog Post Example Title",
+        Type = "blog-posts",
+        Metadata = new Dictionary<string, JsonElement>(),
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ObjectResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1091,6 +1561,8 @@ catch (ApiException<CreateObjectError> ex)
 **OnSuccess**: <code>[ObjectResponse](src/Cosmic/Models/ObjectResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[CreateObjectError](src/Cosmic/Errors/CreateObjectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ObjectResponse, CreateObjectError&gt;&gt; CreateObjectAsResult(CreateObjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1143,6 +1615,34 @@ catch (ApiException<DeleteObjectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Objects.DeleteObjectAsResult(new DeleteObjectRequest
+{
+    Slug = "my-bucket",
+    ObjectId = "5ff75368c2dfa81a91695cec",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MessageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1161,6 +1661,8 @@ catch (ApiException<DeleteObjectError> ex)
 **OnSuccess**: <code>[MessageResponse](src/Cosmic/Models/MessageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[DeleteObjectError](src/Cosmic/Errors/DeleteObjectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MessageResponse, DeleteObjectError&gt;&gt; DeleteObjectAsResult(DeleteObjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1214,6 +1716,35 @@ catch (ApiException<GetObjectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Objects.GetObjectAsResult(new GetObjectRequest
+{
+    Slug = "my-bucket",
+    ObjectId = "5ff75368c2dfa81a91695cec",
+    Props = "id,slug,title,metadata.content,metadata.image.imgix_url",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ObjectResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1232,6 +1763,8 @@ catch (ApiException<GetObjectError> ex)
 **OnSuccess**: <code>[ObjectResponse](src/Cosmic/Models/ObjectResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[GetObjectError](src/Cosmic/Errors/GetObjectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ObjectResponse, GetObjectError&gt;&gt; GetObjectAsResult(GetObjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1288,6 +1821,36 @@ catch (ApiException<ListObjectsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Objects.ListObjectsAsResult(new ListObjectsRequest
+{
+    Slug = "my-bucket",
+    Query = "{\"type\":\"blog-posts\",\"metadata.featured\":true}",
+    Props = "id,slug,title,metadata.content,metadata.image.imgix_url",
+    Sort = "created_at",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ObjectListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1306,6 +1869,8 @@ catch (ApiException<ListObjectsError> ex)
 **OnSuccess**: <code>[ObjectListResponse](src/Cosmic/Models/ObjectListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[ListObjectsError](src/Cosmic/Errors/ListObjectsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ObjectListResponse, ListObjectsError&gt;&gt; ListObjectsAsResult(ListObjectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1359,6 +1924,35 @@ catch (ApiException<UpdateObjectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Objects.UpdateObjectAsResult(new UpdateObjectRequest
+{
+    Slug = "my-bucket",
+    ObjectId = "5ff75368c2dfa81a91695cec",
+    Body = new ObjectUpdate { Title = "New Title Edit" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ObjectResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1377,6 +1971,8 @@ catch (ApiException<UpdateObjectError> ex)
 **OnSuccess**: <code>[ObjectResponse](src/Cosmic/Models/ObjectResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[UpdateObjectError](src/Cosmic/Errors/UpdateObjectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ObjectResponse, UpdateObjectError&gt;&gt; UpdateObjectAsResult(UpdateObjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1429,6 +2025,30 @@ catch (ApiException<GetOpenApiSpecError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StatusApi.GetOpenApiSpecAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type OpenapiJsonResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -1437,6 +2057,8 @@ catch (ApiException<GetOpenApiSpecError> ex)
 **OnSuccess**: <code>[OpenapiJsonResponse](src/Cosmic/Models/OpenapiJsonResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[GetOpenApiSpecError](src/Cosmic/Errors/GetOpenApiSpecError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;OpenapiJsonResponse, GetOpenApiSpecError&gt;&gt; GetOpenApiSpecAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1485,6 +2107,30 @@ catch (ApiException<GetStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StatusApi.GetStatusAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -1493,6 +2139,8 @@ catch (ApiException<GetStatusError> ex)
 **OnSuccess**: <code>[StatusResponse](src/Cosmic/Models/StatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Cosmic/Core/Exceptions/ApiException.cs)&lt;[GetStatusError](src/Cosmic/Errors/GetStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StatusResponse, GetStatusError&gt;&gt; GetStatusAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
